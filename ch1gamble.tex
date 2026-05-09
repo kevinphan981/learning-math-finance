@@ -1,0 +1,205 @@
+\section{Hedging with Two-Line Lines (Binary Outcomes)}
+
+Consider the scenario of two teams, Red and Blue. We are able to bet on whether Red wins or Blue wins. The odds of either team winning (and the consequent earnings from the gamble) is different.
+
+\begin{definition}[Odds]
+    An odd is a predetermined payout to each dollar placed in a bet. For each dollar placed in the bet, the odds will dictate how much more money the gambler receives plus the original wager. % it wouldn't make sense to do so if it didn't include the original wager
+    Odds are expressed as a ratio that can be expressed by a fraction, decimal, or "moneyline" (a given quantity). Generally, an odd is some $K \in \mathbb{R}^+$.
+\end{definition}
+For the sake of ease, we will consider decimal odds. Back to our scenario, let $K_r, K_b \in \mathbb{R}^+$ such that $K_r$ is the odds of Red winning, and $K_b$ is the odds of Blue winning.
+
+If we hedge correctly, we are able to make a guaranteed profit. Suppose an individual has a budget of up to $B$ dollars. Allow some non-negative quantity $x$ to be the amount that should be bet on the Red winning, and it follows that $B-x$ will be bet on Team Blue winning.
+
+If Red wins, we expect the pay-out to be $K_r \cdot x$, while the loss to be $ (B-x)$. If Blue wins, then the pay-out will be $K_b (B-x)$ while the loss is $x$. For profit to be made, we see that 
+\begin{align*}
+    K_rx - (B-x) > 0 \\
+    K_b(B-x) - x > 0.
+\end{align*}
+To find the profitable quantity $x$ that is allocated towards Red (and $B-x$ towards Blue), we solve for x.
+\begin{equation*}
+    x > \frac{B}{(K_r + 1)}
+\end{equation*} for the first scenario where Red wins, 
+\begin{equation*}
+     x < \frac{K_bB}{K_b + 1}
+\end{equation*}
+if Blue wins.
+
+If we were to consider the two scenarios to hedge, then we would be able to make a profit in either case. Thus, the profit-generating region would be 
+\begin{equation}
+   \frac{B}{(K_r + 1)} < x < \frac{K_bB}{K_b + 1}.
+\end{equation}
+
+\begin{thm}[Two-Line Profit Region]
+    For some odds $K_i$ and $K_j$, where $K_i, K_j > 1$ the inequality
+    \begin{equation*}
+        \frac{B}{(K_i + 1)} < x < \frac{K_bB}{K_j + 1}
+    \end{equation*}
+  holds true.
+\end{thm}
+
+The theorem can be just simplified to the inequality that,
+\begin{equation*}
+    \frac{B}{(K_i + 1)} < \frac{K_bB}{K_j + 1}.
+\end{equation*}
+
+However, before we prove the theorem, we must also prove a lemma that will be used.
+\begin{lemma}
+    If $a, b \in \mathbb{R}$ and $a, b > 1$, then it follows that
+    \begin{equation*}
+        \frac{a}{a+1} > \frac{1}{b+1}
+    \end{equation*}
+\end{lemma}
+\begin{proof}
+    Suppose $a, b > 1$ and are real numbers. It follows that the product $ab > 1$. Adding $a$ on both sides maintains this inequality.
+    \begin{align*}
+        ab + a > a + 1,
+    \end{align*}
+    if we divide both sides by $(a+1)(b+1)$, which in themselves are positive quantities, then we can deduce that
+    \begin{align*}
+        \frac{a}{a+1} > \frac{1}{b+1}
+    \end{align*}
+    leaving our inequality proven.
+\end{proof}
+
+\begin{proof}
+    We will prove using three cases.
+    \paragraph{Case 1} Suppose $K_i > K_j$ and $K_i, K_j > 1$. From this, we deduce that $1+K_i > 1+K_j$, but 
+    \begin{align*}
+        \frac{1}{1+K_i} < \frac{1}{1+K_j},
+    \end{align*}
+    multiplying both sides by $B$ yields,
+    \begin{align*}
+        \frac{B}{1+K_i} < \frac{B}{1+K_j}.
+    \end{align*}
+    Using our assumption that $K_i, K_j \ge 1$, we see that $B < K_bB$. Thus,
+    \begin{align*}
+        \frac{B}{1+K_i} < \frac{K_bB}{1+K_j}.
+    \end{align*}
+
+    \paragraph{Case 2} Let $K_i = K_j$ and $K_i, K_j > 1$. Due to this, we see that
+    \begin{align*}
+        \frac{1}{1+K_i} = \frac{1}{1+K_j},
+        \frac{B}{1+K_i} = \frac{B}{1+K_j}
+    \end{align*}
+
+    Now we must use the relationship that $K_jB > B$, to see that
+    \begin{align*}
+       \frac{B}{1+K_i} = \frac{B}{1+K_j} < \frac{K_jB}{1+K_j}.
+    \end{align*}
+    Thus,
+    \begin{align*}
+        \frac{B}{1+K_i} < \frac{K_jB}{1+K_j}.
+    \end{align*}
+
+    \paragraph{Case 3} Let $K_i < K_j$ and $K_i, K_j > 1$. We will use the lemma that we had proven earlier in order to prove this case.
+
+    From the lemma, we see that 
+    \begin{align*}
+        \frac{K_j}{1+K_j} > \frac{1}{1+K_i}
+    \end{align*}
+    and multiplying both sides by the constant $B$, proves our last case,
+    \begin{align*}
+        \frac{K_jB}{1+K_j} > \frac{B}{1+K_i}
+    \end{align*}
+
+Thus, the inequality is proven for all cases where $K_i, K_j$ are rational numbers greater than 1.
+\end{proof}
+
+\paragraph{Remark}
+    The theorem proved above may seem idiosyncratic in that any odd $K \in \mathbb{R}^+$ must be greater than one. Thus, there is an interval of $K \in [0,1]$ that causes the theorem to not hold. This can be seen in how the proof proceeds, but there is also an intuitive explanation on why odds these low would not be suitable to hedge. Odds these low would prevent the gambler from making enough returns on one of his wagers to cover the loss on the other. If the odds of either team winning is just one, then that means that the money earned is equal to the money that was wagered. This would render the gamble to be unattractive due to the high probability of incurring a loss.
+
+\subsection{Optimal Hedging with Two-Line Gambles}
+If we want to go further, then we can find the safest possible bet by equating the payoffs of the two cases together, then solving for $x$.
+\begin{align*}
+    K_r x - (B-x) &= K_b(B-x) - x \\
+    x(K_r + 1) + x(K_b + 1) &= K_bB + B \\
+    x &= \frac{K_bB + B}{K_r + K_b + 2}
+\end{align*}
+This particular value guarantees that there will be no loss due to arbitrage and will maximize the profit gained. In order for this value $x$ to be truly profitable, it still requires the betting scenario to meet the requirements of the theorem, since if there isn't a profitable region, then it would only prevent the most losses from occurring.
+
+%However, we should see that this opportunity for hedging isn't always this nice.
+
+
+\subsection{Binary Outcomes as a Linear Programming Problem}
+
+We may also view this problem as a rudimentary linear programming problem (while not necessary for just the binary case). We would be able to set it up where $L$ is the loss that must be minimized. 
+
+% \begin{gather*}
+%     \text{Minimize: } L\\
+%      \text{subject to: }  K_{r}x - (B-x)  \ge L \\
+%      K_{b}(B-x) - x  \ge L \\
+%     \text{with constraints: } x_r \le B \\
+%     x_r, B, L \ge 0
+% \end{gather*}
+
+\begin{gather*}
+\min_{} \quad L \\
+\begin{aligned}
+\textup{s.t.}\quad K_1x - (B-x) &\geq  L\\
+                   K_2(B-x) - x  &\geq  L \\
+\textup{and} \quad  x &\leq B \\
+    x, B, L &\geq 0
+\end{aligned}
+\end{gather*}
+
+
+Now, in order to solve something like this, we would have to equate the first two constraints together (since they are both greater than 0). We should see that this should yield the same results that we attempted to achieved in the first step. Note that the linear programming problem is framed as a minimization problem and not a maximization problem. This is because of the nature of hedging removing all risk (and consequently losses), but also preventing higher profits that could be attained by accepting some level of risk.
+
+\section{Three-way Lines (Draws Included)}
+
+Likewise, we can extend our gamble with three-way lines and use the linear programming approach to solve it.
+
+Instead of teams red and blue, we will now generalize the problem with odds $K_1, K_2, K_3$ and the allocated amounts $x_1, x_2, B-x_1-x_2$. This will increase the complexity of the problem, but it can still be solved.
+
+
+\begin{gather*}
+\min_{} \quad L \\
+\begin{aligned}
+\textup{s.t.}\quad K_1x_1 - (B-x_1) &\geq  L\\
+                   K_2x_2 - (B-x_2)   &\geq  L \\
+         K_3(B-x_1-x_2) - (x_1 + x_2)  &\geq  L \\
+\textup{and} \quad  x_1 + x_2 &\leq B \\
+    x_1, x_2, B, L &\geq 0
+\end{aligned}
+\end{gather*}
+
+Given these two unknowns, $x_1, x_2$, we should be able to make substitutions in order to solve for the optimal quantities and then proceed with solving for $L$, which should be 0 if we hedged correctly.
+
+If $x_1 + x_2 = B$, then we see that between $x_1$ and $x_2$, it is bounded from $K_1x_1 - x_2 \ge 0$, while the other constraint dictates that it is bounded from $K_2x_2 - x_1 \ge 0$.
+
+This can be quickly sketched and equated in order to find an intersection. If we were to set these variables equal to each other... and make a substitution that $x_2 = B - x_1$
+\begin{align*}
+    K_1x_1 - x_2 &= K_2x_2 - x_1 \\
+    K_1x_1 - (B-x_1) &= K_2(B-x_1) - x_1 \\
+    x_1(K_1 + K_2 + 2) &= B(1+K_2) \\
+    x_1 &= \frac{B(1+K_2)}{K_1 + K_2 + 2}
+\end{align*}
+
+Likewise, we can solve for the optimal quantity of $x_2$, which is similar to how we obtained $x_1$ above.
+
+\begin{align*}
+    K_1(B-x_2) - x_2 &= K_2x_2 - (B-x_2) \\
+    x_2(-2 - K_2 - K_1) &= -B(K_1 + 1) \\
+    x_2 = \frac{B(K_1 + 1)}{K_1 + K_2 + 2}
+\end{align*}
+
+The quantity of the third allocation (presumably the draw) can be calculated using the values of $x_1$ and $x_2$.
+
+
+\section{Point Spread Bets (n-many lines)}
+
+Now we expand the hypothetical and include more outcomes. Like a game of Football (or Soccer), if we are betting on specific outcomes (say a match ending 4-1 with Red with four goals, Blue with one), then we would have $n$ many possibilities that the game can end in, which can be included in the bet. Again, this can be hedged using linear programming.
+
+% goddamn
+\begin{gather*}
+\min_{} \quad L \\
+\begin{aligned}
+\textup{s.t.}\quad K_1x_1 - (B-x_1) &\geq  L\\
+                   K_2x_2 - (B-x_2)   &\geq  L \\
+                    \dots \\
+         K_n(B-x_1-x_2-...-x_{n-1}) - (x_1 + x_2+...+x_{n-1})  &\geq  L \\
+\textup{and} \quad  x_1 + x_2 + ... + x_n &\leq B \\
+    x_1, x_2, ..., x_{n}, B, L &\geq 0
+\end{aligned}
+\end{gather*}
+

@@ -1,0 +1,372 @@
+\section{Options}
+
+Financial markets have many assets that can be traded. A category of these are financial derivatives, whose value are based off of some underlying asset (such as a stock or commodity). Options are one of many financial derivatives and are contracts involving the purchase/sale of the underlying asset. 
+
+The simplest option are European options, which have some pre-determined strike price $E$, at some expiration date $T$. The next simplest option would be American options, which now allow the holder to exercise the option at any time before the expiry date. From here on, we will be working with European options.
+
+\subsection{Call Options}
+Call options allow the holder to have the right to \emph{buy} the asset at a later date.
+
+
+Suppose an investor is looking at a stock and would like to make a profit by selling it at a later date. However, the investor is unsure whether they should buy the stock now or later, as the stock may rise in price and cost more. Here, a call option would help by allowing the investor to be able to buy the stock at a discount if it were to increase in value.
+
+Options are what their name suggests, optional. The holder/writer may not need to follow through with the option if the market situation is unfavorable. If the value of the asset does appreciate and provides a profit, then the investor would exercise their right to buy the asset. In other words, the option is 
+textit{in the money} and is worth buying.
+
+We are able to mathematically express this.
+
+\begin{definition}[Call Option]
+    Let $C_{E}(S,t)$ denote the value of a call option that comes with the strike price $E$. The variables $S$ and $t$ denote the price of the underlying asset at some time. $T$ is the date of expiry, which is when the option can be exercised.
+\end{definition}
+
+For a European option, the profit of the call applies when $t = T$. Hence,
+\begin{equation}
+   \text{Profit of } C_{E}(S,T) = \max (0,S-E)
+\end{equation}
+Where $S-E$ is the difference between the exercise price and asset price (as we would intuitively think). 
+
+
+While this seems like a great deal for the buyer of the option, the writer (the seller) of the option also has an incentive to sell. In particular, they charge a price for the option that is determined probabilistically. A heuristic approach to get an idea of the pricing of options would be through using the expected value.
+
+Suppose that $p_1, p_2, p_3, \dots, p_i$ for $i \in \mathbb{N}$ is the probability of a certain profit being reached and $X$ is a finite list of profit outcomes $x_1, x_2, x_3, \dots, x_i$, then
+\begin{equation*}
+    E(X) = \sum_{j = 1}^{i} p_{j}x_{j}
+\end{equation*}
+
+
+Of course, any profit $x_i$ included in the equation is non-negative. If it were negative, then the holder of the option would not even exercise the option. This leads to a flaw in this approach. By nature of $x_{i}\ge 0$, this means that $E(\text{Profit}) \ge 0$ as well. This would imply that it would always be beneficial for a writer to sell an option, but this is far from true.
+
+
+If there is a 1\% chance that a stock's price would appreciate (and 99\% that it would stay the same or even drop), then it would be unfavorable odds to both the holder and writer of the option.
+
+
+\subsubsection{Long and Short Calls}
+What we discussed before of the holder actually \emph{buying} the call option is called the \emph{long position}. 
+
+\begin{definition}[Long Call]
+    Given some Call $C_E(S,t)$, a long call is buying and holding the option.
+\end{definition}
+
+We can determine the relative worth of the option by describing the relationship between the strike price and the asset value. 
+% I don't know where to put this in, but it is important
+\begin{definition}[Moneyness for a Long Call Option]
+	Given a Call Option $C_E(S,t)$, the option is:
+	\begin{itemize}
+		\item \emph{In the money} if $S > E$,
+		\item \emph{At the money} if $S = E$
+		\item \emph{Out of the money} if $S < E$
+	\end{itemize}
+\end{definition}
+
+Thus, if a Call is worth exercising, then it would be in the money. If it is not, then it is out of the money, and if it doesn't pose any loss/profit (aside from the purchase of the option), then it is at the money. 
+
+If the holder is actually more pessimistic of the market situation and does not believe the asset will appreciate in value, then they may opt into \emph{selling} the call option.
+
+\begin{definition}[Short Call]
+    Given a Call $C_E(S,t)$, going short is to sell the option, consequently denoted as $-C_E(S,t)$.
+\end{definition}
+
+Here, the writer of the call anticipates that the price of the asset depreciates and the holder of the option would not exercise the option, allowing the writer to pocket the money made from selling the option.
+
+Short calls have their own characteristics which are opposite to long calls. Most importantly, if the underlying asset $S$ appreciates to where $S-E > 0$, then there begins to be a loss on the short call. However, if $S-E \le 0$, then there is a guaranteed profit due to the pricing of the option.
+
+
+\subsubsection{Hedging with Long and Short Calls}
+If investors were to hedge with long and short calls, then they would be able to shield themselves from potential losses.
+
+
+%%---------------------------%%%
+
+If the investor went long on the call, then they would have to hedge against the risk that the asset will depreciate in value. They would be able to hedge against this by:
+
+\begin{equation*}
+    S-C_{E}(S,t)
+\end{equation*}
+
+Where if the asset does increase in value, they would just exercise the option and buy the asset at the price $S$ to turn a profit. However, if the asset price drops, then they would be able to exercise the short and recuperate their losses.
+
+If the investor goes short on the call (believing that it would decrease in value), then they incur the risk that the asset might rebound in value. If it does, the investor must buy a replacement at a higher price and incur a loss.
+
+The investor can hedge against this risk by going long on the option and anticipating that the asset may drop in value.
+\begin{equation*}
+    C_{E}(S,t) - S
+\end{equation*}
+If the price of the underlying asset rebounds and increases in value, then the investor can exercise the option and turn return the asset for the strike price $E$. If the price of the asset depreciates, then the original short call can turn a profit and the investor only needs to buy the replacement asset.
+%%---------------------------%%%
+
+
+
+\subsection{Put Options}
+
+\begin{definition}[Put Options]
+    Put options allow the holder to \emph{sell} the asset valued at $S$ by a certain time $t$ for some strike price $E$. $T$ is the date of expiry.
+Thus, a put option is given by
+\begin{equation*}
+    P_{E}(S,t).
+\end{equation*}
+
+\end{definition}
+The profit of a put is similar to a call. However, instead of $S-E$ being the profit, it is $E-S$ due to the holder of a put option being able to sell the asset at $E$, and buy the replacement at the price $S$. Thus,
+\begin{equation*}
+    P_{E}(S,t) = \max (0,E-S).
+\end{equation*}
+
+\subsubsection{Long and Short Puts}
+Once again, we had introduced long puts as the holder buying the option in hopes that the underlying asset decreases in value. A short put is when the writer sells a put option with the expectation that it increases in value. Much like a short call, the writer gains a profit from the price of the option sold and the holder of the call not exercising the put.
+
+
+\section{Hedging}
+Options serve an important role in finance due to their ability to be used to reduce risk. We covered this briefly with calls, but we will now extend this to both calls and puts and use them together.
+
+\subsection{Straddle and Strangle}
+A simple strategy to hedge in a volatile market is to buy a Call and Put for the same strike price $E$ and expiration date. This opens up the opportunity for either option being in the money. 
+
+\begin{definition}[Straddle]
+    Given a long Call and Put $C_E(S,t)$ and $P_E(S,t)$, a portfolio $H$ can be constructed with holding both options,
+\begin{equation*}
+    H = P_{E}(S,t) + C_{E}(S,t).
+\end{equation*}
+\end{definition}
+
+This is called a \emph{straddle} because there is a V-shaped relationship between the price $S$ and the profit gained. This is because of the straddle creates a gamble that rewards the extreme price movement. If $E \approx S$, then there would be minor profits gained through either the Put or Call, but the cost of the options would outweigh it.  
+
+\begin{definition}[Strangle]
+    Given $A$ is the strike price for the Put $P_E(S,t)$ and $B$ is for the Call $C_E(S,t)$, then the portfolio $H$ is expressed as
+\begin{equation*}
+    H = P_{A}(S,t) + C_{B}(S,t).
+\end{equation*}
+\end{definition}
+A \emph{strangle} is very similar in that it requires a Call and a Put, however the investor chooses a different strike price $E$ for both options. Thus, instead of a V-shaped profit-price relationship, there is a gap in between the two strike prices and the asset price, opening up the possibility for losses. 
+
+There are benefits of using strangles over straddles and vice versa. A strangle is much less costly than a straddle due to the variability in the strike prices. However, a straddle is a much safer gamble due to the smaller room for losses.
+
+For short Calls and Puts, there is a similar way of going about the straddle and strangle combinations. Instead now, the shape is upside down. This implies that the short Call and Put discourage any extreme price movement, being a much more conservative approach.
+
+
+\subsection{Portfolio Design}
+We have only discussed combinations of Calls and Puts that are long or short. 
+However, we are able to use both short and long Calls and Puts in order to create a portfolio that does well against market volatility.
+
+As an example, consider an option concerning a stock that is currently valued at $\$80$ USD  
+. The investor is able to establish a portfolio that is able to utilize all the types of options we've covered thus far.
+
+\begin{equation*}
+    H = -P_{60}(S,t) + P_{80}(S,t) + C_{80}(S,t) - C_{100}(S,t)
+\end{equation*}
+Here, if the stock falls below \$80, then the short Call and the Put would be in the money. Likewise, if the stock rises above \$80, then the investor would cash in on the long Call and short Put. Using all types of options opens up more opportunities for profit, while protecting the investor from risk.
+
+
+\section{Put-Call Parity}
+The Put-Call parity demonstrates that there is a relationship between a European Call and Put so long as they share the same strike price and expiration date. %from the other textbook so we'll see.
+
+
+
+\subsection{Present Value of Money}
+Generally, interest rates are important in finance. For options, it is essential in order to determine whether investing into options is the better alternative to safer options, such as saving in a bank or purchasing bonds.
+
+Interest rates deal with the value of money $M$ as a function of time $t$, attached with some constant rate $r$. This is very typical of interest rates.
+
+Thus, if we were to measure the change in money over time, then we would have
+\begin{equation*}
+    \Delta M(t) = rM(t) \Delta T
+\end{equation*}
+For a more precise way of determining the change, we may use the infinitesimal growth of $dM$ and $dT$ to set up a differential equation.
+
+\begin{equation}
+    \frac{dM}{M} = r dt
+\end{equation}
+
+If we were to integrate both sides, and solve for $M(t)$, then
+\begin{align*}
+    \int_{M(t)}^{E} \frac{dM}{M} &= r \int_{t}^{T} dt \\
+    \ln(\frac{E}{M(t)}) &= r(T-t)
+\end{align*}
+Thus, if we exponentiate both sides, we are able to get the final present value of money equation,
+\begin{equation*}
+    M(t) = Ee^{-r(T-t)}.
+\end{equation*}
+
+
+For now, we can consider the present value of money to be a \emph{zero-coupon bond}, which is a financial instrument that returns the exact value of the bond without any coupon/interest payments. We see this is the case when $t = T$, and the present value of money reduces to simply just $E$.
+
+
+\subsection{Securities}
+Many traders will borrow money in order to finance their trades, hoping that the money that they gain will pay off the loan. However, these loans require some security in the advent that the transaction (exercising the option) doesn't take place.
+
+Typically, the trader will possess the money (from the loan) and the lender will possess the stock, which will be returned to the trader when the option is exercised. If the stock drops in value, then the trader will simply keep the money. Thus, there is a need for the lender to possess a Put in order to protect themselves. This also gives the opportunity for the lender to sell the stock to another person. In turn, the trader buys a Call in order to force the lender to give the stock back.
+
+The lender has a payoff of, $S + P_{E}(S,t)$ while the trader has a payoff has $C_{E}(S,t) + Ee^{-r(T-t)}$ (the Call and the present value of money).
+
+Thus, we have the Put-Call Parity equation,
+
+\begin{definition}[Put-Call Parity]
+    Given some strike price $E$, expiry date $T$, and asset price of $S$, we see that the relationship between the accounts of lenders and borrowers (traders) to be    
+
+    \begin{equation*}
+    S + P_{E}(S,t) = C_{E}(S,t) + Ee^{-r(T-t)}.
+\end{equation*}
+\end{definition}
+
+\begin{prop}
+    Put-Call parity can be proven to always hold when $t = T$.
+\end{prop}
+
+\begin{proof}
+    \textbf{Case 1} Suppose $S = E$. This would imply that the Put and Call option are not worth using and so $C_{E}(E,T) = P_{E}(E,T) = 0$. Thus, our equation reduces to
+    \begin{equation*}
+        E = Ee^{-r(T-T)} = E,
+    \end{equation*}
+    which is true.
+\paragraph{Case 2} Now suppose $S < E$. This causes the Put to be exercised, thus $P_E(S,T) = E$, while the Call option is not exercised and is equal to 0. Thus,
+    \begin{equation*}
+        E = Ee^{-r(T-t)} = E.
+    \end{equation*}
+\paragraph{Case 3} Now suppose $S > E$. This implies that the Put option will not be exercised, while the Call will be exercised. Thus, $C_E(S,T) = S$, paying back the loan with the difference $S-E$. Hence, 
+\begin{equation*}
+    S = S - E + Ee^{-r(T-T)} = S.
+\end{equation*}
+\end{proof}
+Thus, the accounts between the lender and borrower are resolved in any case when $t = T$.
+
+We can also use the Put Call Parity and its conditions to show how Calls and Puts are valued.
+
+If we consider Calls, we see that when $t < T$, the value of the option is represented by
+\begin{equation*}
+    C_E(S,t) = (S-Ee^{-r(T-t)}) + P_E(S,t),
+\end{equation*}
+which serves as a general equation to determine the value of the Call.
+In the case of $t = T$ $S> E$, we are left with $C_{E}(S,T) = S-E$, and the other conditions ($S < E$, $S = E$) would have $C_E(S,T) = 0$. Thus we have looped back to what we had discussed earlier, in that
+\begin{equation*}
+    C_E(S,T) = \max (0, S-E).
+\end{equation*}
+
+We can do the same with Put options through a similar process.
+
+\subsection{Opportunities for Arbitrage}
+
+We must also consider the instances where Put-Call parity does not hold, opening up arbitrage opportunities that will make sizeable profit.
+
+Let us reorganize the Put-Call parity equation into
+\begin{equation*}
+    C_E(S,t) - P_E(S,t) = S - Ee^{-r(T-t)}.
+\end{equation*}
+which will help elucidate what we will do below.
+
+Suppose we have $C_E(S,t) > P_E(S,t)$, where the difference
+\begin{equation*}
+    C_E(S,t) - P_E(S,t) = m,
+\end{equation*}
+where $m$ serves as the difference in value between the two options. Here, we can see that any increase in $S$ would cause $m$ to increase, while any increase in $E$ would cause $m$ to decrease.
+
+Likewise, we can find a discrepancy in the other side of the Put-Call parity equation, where we should find some interest rate $r$ that creates a difference.
+To do this, we can simply solve the expression $S - Ee^{-r(T-t)} = 0$ for $r^*$, and then take any value other than $r^*$.
+\begin{align*}
+    S - Ee^{-r(T-t)} &= 0 \\
+    S &= Ee^{-r(T-t)} \\
+    \frac{S}{E} &= e^{-r(T-t)} \\
+    \ln (S) - \ln(E) &=  -r(T-t) \\
+    r^* &= \frac{\ln(E) - \ln(S)}{T-t}
+\end{align*}
+
+Thus, we are interested in cases where
+\begin{equation*}
+    r \neq \frac{\ln(E) - \ln(S)}{T-t},
+\end{equation*}
+where we may have $r < r^*$ or $r > r^*$.
+
+We see that with the behavior of the exponential function, cases with $r > r^*$ cause a discrepancy in $S-Ee^{-r(T-t)}$, and 
+\begin{equation*}
+    C_E(S,t) - P_E(S,t) > S-Ee^{-r(T-t)}
+\end{equation*}
+ while $r < r^*$ would cause the inequality 
+ \begin{equation*}
+      C_E(S,t) - P_E(S,t) < S-Ee^{-r(T-t)}.
+ \end{equation*}
+
+We'll consider the first case. Firstly, we short the Call and buy the Put, consequently giving us the extra $\$m$. For the discrepancy between the asset and the loan, we procure the asset and pay off the loan, leaving us with
+
+\begin{equation*}
+    m - (S - Ee^{-r(T-t)}) = n
+\end{equation*}
+
+Where $n$ is the profit made from the arbitrage strategy. If we consider the other inequality, we would short the Put and go long on the Call. We would also sell the asset and then use part of the earnings to pay back the loan.
+
+
+\subsection{Varying Exercise, Asset Prices}
+With the Put-Call Parity, we are able to learn more about the value of options. 
+If we have two strike prices $E_1, E_2$, if $E_1 < E_2$, then we may see that $C_{E_1}(S,t) > C_{E_2}(S,t)$ as the strike price is much lower. 
+However, the writer of this call would also likely sell $C_{E_1}(S,t)$ at a higher cost. 
+The same may be said about put options. If we have two puts, with the strike price $E_1 < E_2$, then it would follow that $P_{E_2}(S,t) > P_{E_1}(S,t)$.
+And, there is the counterbalancing force that the writer of the put would likely sell $P_{E_2}(S,t)$ at a higher cost.
+
+Now suppose we had an initial strike price $E$, where with Put-Call Parity,
+\begin{equation}
+    C_{E}(S,t) - P_{E}(S,t) = S - Ee^{-r(T-t)}.
+\end{equation}
+If we increase $E$, where the new strike price $E' > E$, then it follows that
+\begin{equation}
+    C_{E'}(S,t) - P_{E'}(S,t) >  C_{E}(S,t) - P_{E}(S,t),
+\end{equation}
+indicating, that the gap between the original Call and Put has decreased. This is because the present value of money has increased,
+but we may also interpret this through the fact that if $E$ increases, it makes a long Call option less valuable. 
+
+We can observe the opposite effect when $S$ increases, having the new $S' > S$ and
+\begin{equation}
+    C_{E}(S',t) - P_{E}(S',t) >  C_{E}(S,t) - P_{E}(S,t),
+\end{equation}
+where the gap between the Call and Put increases. This is because the long Call is now more valuable as well as the underlying asset. 
+
+From this, we can infer what happens when $E, S$ decreases as well.
+
+\subsection{Interest Rates}
+Using Put-Call Parity, we can observe how changes in the interest rate $r$
+can change the value of Calls and Puts. Given
+\begin{equation}
+    C_E(S,t) - P_E(S,t) = S - Ee^{-r(T-t)},
+\end{equation}
+we see that when a new interest rate, $r_1$, is set where $r_1 > r$.
+It follows that the the present value of money,
+\begin{equation}
+    Ee^{-r_1(T-t)} <  Ee^{-r(T-t)},
+\end{equation}
+thus, there is a wider gap between $C_E(S,t)$ and $P_E(S,t)$.
+A similar argument follows if we also modify the total time until expiration $T-t$. 
+If there is more time until expiration, then it will also increase this gap between the Call and Put.
+
+\subsection{A Note for Underlying Asset Value}
+So far, we have considered the underlying asset value to be some constant $S$.
+While it has proven to be relatively inconsequential in how we interpret options.
+Yet, it must be emphasized that the underlying asset value may be described as a function $S: \mathbb{R} \to \mathbb{R}$,
+such that $S$ takes an argument of time, $t$. However, what we have covered before simply changes in notation.
+In the future, we may define $S$ as a function.
+
+
+\section{Dividends} 
+We will now introduce a new concept that will influence what we have already covered as well as what we will cover in the future.
+
+\begin{definition}[Dividend]
+    A dividend, $d \in \mathbb{R}$ is a payment made to the holder of an asset (usually a stock) as a way to distribute earnings. 
+\end{definition}
+
+Dividends are usually paid out quarterly to asset-holders by the public institution. Each dividend will have its own present-value intrinsically, as
+the investor may withdraw their dividends and put it into some other risk-free asset. Thus we have a present value of the dividends being
+$d_0 = d\cdot e^{-rt}$, where $r$ is the risk-free rate.
+ 
+\subsection{Dividends Affecting Put Call Parity}
+We will see the inclusion of dividends will change the Put-Call Parity Equation in a similar way of a riskless asset (e.g. a bond) or the present value of cash
+that could be held in an interest-bearing account.
+
+\begin{equation}
+    C_E(S,t) - P_E(S,t) = S - Ee^{-rt} - d_0
+\end{equation}
+
+For some intuition, factoring in the dividends of the stock makes it more valuable, in essence forcing the difference between the Long Call and Short Put to be wider
+due to the need for the trade to be profitable.
+
+We may also see that the dividends may be reinvested into the asset, which in this case turns the Put-Call Parity equation into 
+\begin{equation}
+    C_E(S,t) - P_E(S,t) = S_0e^{\delta t} - Ee^{-rt}
+\end{equation}
+where $S_0$ is the initial value of the asset before the dividends were paid out.
+
+

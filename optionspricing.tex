@@ -1,0 +1,125 @@
+\section{Options Pricing Models}
+In any introductory text about options, there is a mention
+of options pricing. In particular, there is a focus on the Black-Scholes,
+a pivotal equation and formula that has changed the world of finance. 
+But there is also the Cox-Ross-Rubinstein (CRR) model, which utilizes different mathematical tools but is similar to the Black-Scholes via their assumptions.
+
+It is also an excellent first model to introduce options pricing.
+
+\subsection{Cox-Ross-Rubinstein Binomial Model}
+As the name may suggest, we are using binomial trees in order to price options.
+
+We will begin by explaining why the model is discrete, in that the times are finite
+\begin{equation}
+    t_0 < t_1 < \cdots < t_T,
+\end{equation}
+Where $t_T$ is the date of expiry. Additionally,
+the distance between each $[t_i, t_{i+1}]$ is of length $\Delta t$. 
+\begin{definition}[Lifetime]
+    The lifetime, $L$ is some real number which can be calculated using
+    \begin{equation}
+        L = t_T - t_0, \text{ the total time from the start to expiry,}
+    \end{equation}
+    or,
+    \begin{equation}
+        L = T \cdot \Delta t
+    \end{equation}
+\end{definition}
+
+Now in order to see where binomial trees are used, for each period $[t_i, t_{i+1}]$,
+the market will either go up, $U$ or down, $D$. 
+The direction that the market goes in is independent of the previous change.
+
+Thus for a length of time $T$, the final state space of events instances
+\begin{equation}
+    \Omega = \{U, D\}^T,
+\end{equation}
+with the total cardinality (or size of the set) being $2^T$. 
+
+For the sake of notation, we will denote the asset price going through a decrease
+being $S_d$, the asset price experiencing an increase being $S_u$, and $S(0)$ representing the initial value of the asset.
+\begin{definition}[Increasing Factor/Decreasing Factor]
+    The values $u, d \in \mathbb{R}$ are the up factor and down factor respectively. They represent the decimal increase/decrease of the asset.
+
+    Likewise, $d$ is bounded by $0 < d < 1$, for the asset $S$ to decrease and $u > 1$ in order for the asset to be increasing in value.
+\end{definition}
+ 
+
+For example, if we have an one period Call option, it follows that we have a profit of
+\begin{equation}
+    \max (S_u - S(0)),
+\end{equation}
+Where the profit is either 0 or the difference of $S_u - S(0)$. Intuitively we can see that $S_u = uS(0)$. We can do the same for an one
+period case where the asset price is decreasing. 
+
+Thus, $u, d$ can be expressed as,
+\begin{align}
+    u &= \frac{S_u}{S(0)} \\
+    d &= \frac{S_d}{S(0)}
+\end{align}
+
+\subsection{One Period Binomial Model}
+We will now focus on how the binomial asset pricing model works with one period, and then generalize this result to incorporate multiple periods.
+
+Let the initial value of the asset is $V(0)$ at time $t = 0$. Additionally, let $V_u$, which is the value of the option in the advent that there is an increase. 
+Likewise, let $V_d$ where there is a decrease in option value.
+
+Thus, we are able to come up with a piecewise function for $V(T)$, the value of the asset at the time of expiration (which is just one period in this case).
+\begin{equation}
+    V(T) = \begin{cases}
+                V_u & \text{given that $u$ occurs and the asset is worth $uS$} \\
+                V_d & \text{given that $d$ occurs and the asset is worth $dS$}
+            \end{cases}
+\end{equation}
+
+\begin{definition}[Number of Shares of an Asset]
+    Let $\Delta \in \mathbb{R_+}$ denote the number of shares of an underlying asset.
+\end{definition}
+Additionally, we will impose an assumption that $0 < \Delta < 1$, meaning that one can own fractional shares of the asset. Furthermore, let $B\in \mathbb{R}$ 
+represent the amount of money borrowed or put into a zero-coupon bond. In previous sections we let $B = E$ for the sake of maintaining Put-Call Parity, but it need not be the case.
+
+Based on the intuition from Put-Call Parity, the payoff of an option lies in the total value of the underlying asset taken into account of whether there is a loan or bond.
+
+With $r$ being the risk-free interest rate, at time $T$ we see that 
+\begin{align}
+    V_d &= \Delta (d \cdot Se^{\delta T}) - Be^{-rt} \\
+    V_u &= \Delta (u \cdot Se^{\delta T}) - Be^{-rt}
+\end{align}
+
+We can solve for $\Delta$ and $B$ by making substitutions, and so by isolating $Be^{-rt}$ in $V_u$, we see that 
+
+\begin{gather*}
+    \Delta (d \cdot Se^{\delta T}) -  \Delta (u \cdot Se^{\delta T}) - V_u = V_d \\
+    \Delta S e^{\delta T} (d - u) =  V_d - V_u \\
+    \Delta \cdot e^{\delta T} = \frac{V_d - V_u}{S(d-u)} \\
+    \Delta = e^{-\delta T} \frac{V_u - V_d}{S(u-d)}
+\end{gather*}
+    
+In a similar way, we derive   
+\begin{equation}
+    B = e^{-rT} \frac{dV_u - uV_d}{u-d}
+\end{equation}
+
+% We are actually able to interpret the probabilities of the asset's value going up or down as a sequence of Bernoulli random variables.
+% Let $p$ denote the probability of $S_u$ and $1-p$ for $S_d$. 
+
+Now, $\Delta$ captures the initial value of the asset in the cases where the asset is increasing and decreasing in value. $B$ simply represents
+the value of what is put into a bond or a loan.
+
+Thus, we could intuitively say that $V(0) = \Delta - B$, and so
+\begin{equation}
+    V(0) = e^{-\delta T} \frac{V_u - V_d}{S(u-d)} - e^{-rT} \frac{dV_u - uV_d}{u-d}
+\end{equation}
+
+\subsection{Binomial Model in Multiple Periods}
+
+
+
+
+\section{From the Binomial Asset Pricing Model to the Black Scholes}
+There is a cool derivation given some very basic assumptions, it is do-able.
+
+
+\section{Black-Scholes Equation}
+
+

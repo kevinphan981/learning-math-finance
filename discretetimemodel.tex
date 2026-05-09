@@ -1,0 +1,47 @@
+\section{Elementary Asset Pricing}
+We will now take a step back from options and
+simply consider the world of asset pricing.
+It is important to consider how securities like stocks are valued and priced
+to gain the conceptual intuition for why options are priced in a certain way.
+
+For any portfolio, whether it be full of options, stocks, or commodities, pose severe risk concerns.
+Hence, it is useful to have a model to minimize the risk of the portfolio (much like how we would in sports-hedging),
+to ensure stable profits.
+
+\begin{definition}[Asset \& Asset Value]
+    An asset $a$ is defined to be some security or some resource controlled by some entity which may be traded with some attached value.
+    
+    The value of an asset is a function $V(a,t)$ for $a$ is the asset and $t$ is the time. 
+\end{definition}
+\begin{definition}[Initial \& Final Value]
+    If $t \in [0,T]$,
+    where $T$ is the expiration date or the final date, then $V(a,0), V(a,T)$ is the initial and final value.
+\end{definition}
+\begin{definition}[Portfolio]
+    An ordered n-tuple of assets $a_1, a_2, \dots, a_n$ is a portfolio, denoted as
+    \begin{equation}
+        \Theta = (\theta_1, \theta_2, \dots, \theta_n),
+    \end{equation}
+    where each $\theta_i \in \mathbb{R}$ is the number of units in asset $a_i$.
+\end{definition}
+
+Within a portfolio, each asset will have an associated weight calculated as a percentage by the asset's value,
+\begin{definition}[Asset Weight]
+    The weight $w_i$ of an asset $a_i$ at a time $t=0$ is given by
+    \begin{equation}
+        w_i = \frac{\theta_i V(a_i,0)}{\sum_{j=1}^{n} \theta_j V(a_i,0)}
+    \end{equation}
+\end{definition}
+
+As weights are calculated percentages, it follows that the sum of the weights,
+\begin{equation}
+    w_1 + w_2 + \cdots + w_n = 1, \text{ for n-many assets.}
+\end{equation}
+
+A common tool that we will use in this paper is introductory probability.
+
+\subsection{Capital Asset Pricing Model (CAPM)}
+The Capital Asset Pricing Model is a fundamental model developed in portfolio theory to analyze a portfolio.
+
+% \section{Discrete Time Models} may do at a later time, good segue into binomial asset pricing model. 
+ 

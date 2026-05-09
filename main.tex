@@ -1,0 +1,49 @@
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+
+%\usepackage[margin=2.5cm]{geometry}
+%\geometry{a4paper}
+\usepackage[english]{babel}
+\usepackage{hyperref,xcolor}
+\usepackage{amsmath}
+\usepackage{amsthm}
+\usepackage{amssymb}
+
+\usepackage{mathtools}
+\usepackage{ucs}
+
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{theorem}[thm]{Theorem}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{example}[thm]{Example}
+\newtheorem{crl}[thm]{Corollary}
+\newtheorem{corollary}[thm]{Corollary}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{lemma}[thm]{Lemma}
+\newtheorem{fact}[thm]{Fact}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{proposition}[thm]{Proposition}
+\newtheorem*{clm}{Claim}
+
+\theoremstyle{definition}
+\newtheorem{qu}[thm]{Question}
+\newtheorem{df}[thm]{Definition}
+\newtheorem{definition}[thm]{Definition}
+
+\title{Mathematical Finance.}
+\date{\today}
+
+\begin{document}
+\author{Yash Lodha and Kevin Phan}
+\date{\today}
+\maketitle
+
+
+\begin{abstract}
+
+\end{abstract}
+% \input{ch1gamble}
+\input{options} % elected to do a separate file and then include it in the main for tidyness.
+\input{discretetimemodel.tex}
+\input{optionspricing.tex}
+\end{document}
